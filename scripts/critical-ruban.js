@@ -70,7 +70,7 @@ class CriticalRuban {
   static onRenderChatMessageHTML(message) {
     try {
       if (!game.settings.get(CriticalRubanUtils.MODULE_ID, "enableBanner")) return;
-      if (!message?.visible) return;
+      if (!message?.visible || !message?.isContentVisible) return;
 
       const system = this.criticalRubanApi?.getSystem();
       if (!system) return;
